@@ -14,7 +14,7 @@
 <link rel="icon" href="img/logo.svg">
 <link rel="preload" href="fonts/saira-rdzen.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope-rdzen.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="img/hero-m-940.webp" media="(max-width:760px)" imagesrcset="img/hero-m-640.webp 640w, img/hero-m-940.webp 940w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero-m-800.webp" media="(max-width:760px)" imagesrcset="img/hero-m-800.webp 800w, img/hero-m-1200.webp 1200w" imagesizes="100vw" fetchpriority="high">
 <link rel="preload" as="image" href="img/hero-1920.webp" media="(min-width:761px)" imagesrcset="img/hero-1280.webp 1280w, img/hero-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
 <style>
 @font-face{font-family:"Saira";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/saira-rdzen.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0,U+00A9,U+00AB,U+00B0,U+00B7,U+00BB,U+00D3,U+00F3,U+2013,U+2018-2019,U+201C-201E,U+2022,U+2026}
@@ -165,9 +165,11 @@ textarea{min-height:130px;resize:vertical}
  .stopka .w > div:first-child{grid-column:1/-1}
 }
 @media (max-width:760px){
- .hero{align-items:flex-end;min-height:calc(100svh - var(--hdr))}
- .hero picture img{object-position:50% 0}
- .hero::before{background:linear-gradient(180deg,rgba(15,39,71,0) 20%,rgba(11,25,48,.55) 42%,rgba(11,25,48,.93) 68%,rgba(11,25,48,.97) 100%)}
+ /* telefon: zdjęcie w natywnej skali (bez powiększania), pod nim granat */
+ .hero{align-items:flex-end;min-height:calc(100svh - var(--hdr));background:#0B1930}
+ .hero picture{bottom:auto;height:auto}
+ .hero picture img{position:static;height:auto;aspect-ratio:1200/1282;object-fit:fill}
+ .hero::before{background:linear-gradient(180deg,rgba(11,25,48,0) 0,rgba(11,25,48,0) calc(100vw*.45),rgba(11,25,48,.88) calc(100vw*.85),#0B1930 calc(100vw*1.07),#0B1930 100%)}
  .wizjer{inset:14px}
  .wizjer i{width:30px;height:30px}
  .wizjer b{top:9px;right:42px;font-size:14px}
@@ -181,6 +183,7 @@ textarea{min-height:130px;resize:vertical}
  form{grid-template-columns:1fr}
 }
 @media (max-width:760px) and (max-height:700px){
+ .hero picture{top:-70px}
  .hero h1{font-size:29px}
  .hero p{font-size:15px;margin:10px 0 24px}
  .cta{gap:10px}
@@ -220,8 +223,7 @@ textarea{min-height:130px;resize:vertical}
 <main>
 <section class="hero">
  <picture>
-  <source media="(max-width:760px) and (max-height:700px)" srcset="img/hero-n-640.webp 640w, img/hero-n-940.webp 940w" sizes="100vw">
-  <source media="(max-width:760px)" srcset="img/hero-m-640.webp 640w, img/hero-m-940.webp 940w" sizes="100vw">
+  <source media="(max-width:760px)" srcset="img/hero-m-800.webp 800w, img/hero-m-1200.webp 1200w" sizes="100vw" width="1200" height="1282">
   <img src="img/hero-1920.webp" srcset="img/hero-1280.webp 1280w, img/hero-1920.webp 1920w" sizes="100vw" width="1920" height="1282" alt="Operator TransmisjeOnline przy kamerze podczas webinaru na tle greenboxu" fetchpriority="high">
  </picture>
  <div class="wizjer" aria-hidden="true"><i></i><i></i><i></i><i></i><b><span class="tally"></span>LIVE</b></div>
