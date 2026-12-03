@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow" data-podglad>
+<title>Transmisje na żywo i webinary - TransmisjeOnline, Warszawa</title>
+<meta name="description" content="Kompleksowa obsługa transmisji w Internecie: webinary z mobilnym studiem, transmisje z konferencji i eventów w całej Polsce, produkcja video i autorska platforma HTML5.">
+<meta property="og:title" content="TransmisjeOnline - transmisje na żywo, webinary, produkcja video">
+<meta property="og:description" content="Operatorzy, montażyści i własny sprzęt. Transmisje z konferencji, eventów i webinarów na terenie całego kraju.">
+<meta property="og:image" content="img/hero-1280.webp">
+<meta name="theme-color" content="#183962">
+<link rel="canonical" href="https://transmisjeonline.pl/">
+<link rel="icon" href="img/logo.svg">
+<link rel="preload" href="fonts/saira-rdzen.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-rdzen.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/hero-m-940.webp" media="(max-width:760px)" imagesrcset="img/hero-m-640.webp 640w, img/hero-m-940.webp 940w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero-1920.webp" media="(min-width:761px)" imagesrcset="img/hero-1280.webp 1280w, img/hero-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
+<style>
+@font-face{font-family:"Saira";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/saira-rdzen.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0,U+00A9,U+00AB,U+00B0,U+00B7,U+00BB,U+00D3,U+00F3,U+2013,U+2018-2019,U+201C-201E,U+2022,U+2026}
+@font-face{font-family:"Saira";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/saira-pl.woff2) format("woff2");unicode-range:U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/manrope-rdzen.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0,U+00A9,U+00AB,U+00B0,U+00B2,U+00B7,U+00BB,U+00D3,U+00D7,U+00F3,U+2013-2014,U+2018-2019,U+201C-201E,U+2022,U+2026,U+20AC}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/manrope-pl.woff2) format("woff2");unicode-range:U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C}
+:root{--granat:#183962;--granat-c:#0F2747;--czerwien:#E71C3C;--czerwien-c:#C8102E;--szary:#F1F4F8;--linia:#D7DEE8;--tekst:#14213A;--tekst2:#4A566B;--hdr:72px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--hdr)}
+body{margin:0;font:17px/1.6 "Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tekst);background:#fff;-webkit-text-size-adjust:100%}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--granat)}
+h1,h2,h3{font-family:"Saira",system-ui,sans-serif;line-height:1.1;margin:0;letter-spacing:-.005em}
+h2{font-size:clamp(30px,4vw,48px);font-weight:700;color:var(--granat)}
+h3{font-size:22px;font-weight:650;color:var(--granat)}
+p{margin:0 0 14px}
+.w{width:min(1240px,100% - 40px);margin:0 auto}
+.sek{padding:clamp(64px,9vw,120px) 0}
+.szara{background:var(--szary)}
+.lead{font-size:19px;color:var(--tekst2);max-width:720px}
+/* lampka tally: czerwona kropka z logo "Online" */
+.tally{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--czerwien);box-shadow:0 0 0 4px rgba(231,28,60,.22);flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 26px;font:600 18px/1 "Saira",sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.btn-c{background:var(--czerwien);color:#fff}
+.btn-c:hover{background:var(--czerwien-c)}
+.btn-c .tally{background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.28)}
+.btn-o{border-color:rgba(255,255,255,.75);color:#fff}
+.btn-o:hover{background:rgba(255,255,255,.12)}
+.btn-g{background:var(--granat);color:#fff}
+.btn-g:hover{background:var(--granat-c)}
+/* narożniki kadru jak w wizjerze kamery */
+.kadr{position:relative}
+.kadr::before,.kadr::after{content:"";position:absolute;width:34px;height:34px;pointer-events:none;z-index:2}
+.kadr::before{top:12px;left:12px;border-top:3px solid #fff;border-left:3px solid #fff}
+.kadr::after{bottom:12px;right:12px;border-bottom:3px solid #fff;border-right:3px solid #fff}
+/* nagłówek */
+.hdr{position:sticky;top:0;z-index:30;height:var(--hdr);background:#fff;border-bottom:1px solid var(--linia)}
+.hdr .w{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo img{width:210px;height:auto}
+.menu{display:flex;gap:28px;align-items:center}
+.menu a{font:600 17px/1 "Saira",sans-serif;color:var(--granat);text-decoration:none;padding:8px 0;border-bottom:2px solid transparent}
+.menu a:hover{border-color:var(--czerwien)}
+.menu .tel{background:var(--czerwien);color:#fff;padding:12px 18px;border:0;display:inline-flex;gap:10px;align-items:center}
+.menu .tel:hover{background:var(--czerwien-c)}
+.menu .tel .tally{background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.28)}
+.burger{display:none;background:none;border:0;width:48px;height:48px;cursor:pointer;padding:12px}
+.burger span{display:block;height:2px;background:var(--granat);margin:6px 0;transition:transform .2s,opacity .2s}
+/* pierwszy ekran */
+.hero{position:relative;color:#fff;min-height:calc(100svh - var(--hdr));display:flex;align-items:center;overflow:hidden;background:var(--granat-c)}
+.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%}
+.hero picture img{object-fit:cover;object-position:62% 40%}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(11,25,48,.92) 0%,rgba(15,39,71,.82) 34%,rgba(15,39,71,.35) 58%,rgba(15,39,71,0) 75%)}
+.wizjer{position:absolute;inset:28px;z-index:2;pointer-events:none}
+.wizjer i{position:absolute;width:46px;height:46px;border:0 solid rgba(255,255,255,.85)}
+.wizjer i:nth-child(1){top:0;left:0;border-top-width:3px;border-left-width:3px}
+.wizjer i:nth-child(2){top:0;right:0;border-top-width:3px;border-right-width:3px}
+.wizjer i:nth-child(3){bottom:0;left:0;border-bottom-width:3px;border-left-width:3px}
+.wizjer i:nth-child(4){bottom:0;right:0;border-bottom-width:3px;border-right-width:3px}
+.wizjer b{position:absolute;top:14px;right:66px;display:flex;align-items:center;gap:10px;font:600 16px/1 "Saira",sans-serif;letter-spacing:.04em}
+.hero .w{position:relative;z-index:3;padding:64px 0}
+.hero-txt{max-width:700px}
+.hero h1{font-size:clamp(36px,4.6vw,64px);font-weight:700}
+.hero p{font-size:clamp(17px,1.5vw,20px);margin:22px 0 32px;max-width:560px;color:#E8EDF5}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+/* usługi */
+.uslugi{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:48px}
+.usl img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.usl h3{margin:22px 0 10px;display:flex;align-items:center;gap:12px}
+.usl p{color:var(--tekst2);font-size:16px}
+/* webinar w biurze */
+.split{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
+.split img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.kroki{list-style:none;padding:0;margin:26px 0 0;border-top:1px solid var(--linia)}
+.kroki li{display:grid;grid-template-columns:22px 1fr;gap:14px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--linia)}
+.kroki li .tally{transform:translateY(-2px)}
+.kroki b{font-family:"Saira",sans-serif;font-weight:650;color:var(--granat);font-size:18px}
+/* platforma */
+.plat{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
+.plat .ekran{background:#fff;padding:14px;border:1px solid var(--linia)}
+.funkcje{display:grid;grid-template-columns:1fr 1fr;gap:20px 28px;margin:28px 0 30px}
+.funkcje b{display:block;font:650 18px/1.2 "Saira",sans-serif;color:var(--granat);margin-bottom:4px}
+.funkcje span{font-size:15px;color:var(--tekst2)}
+.cena{font-size:16px;color:var(--tekst2);margin-bottom:22px}
+.cena strong{color:var(--granat);font:700 22px/1 "Saira",sans-serif}
+/* sprzęt - granatowa sekcja */
+.ciemna{background:var(--granat);color:#E3E9F2}
+.ciemna h2,.ciemna h3{color:#fff}
+.sprzet{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);margin-top:44px;align-items:start}
+.lista-sprzet{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.22)}
+.lista-sprzet li{padding:20px 0;border-bottom:1px solid rgba(255,255,255,.22)}
+.lista-sprzet h3{display:flex;align-items:center;gap:12px;font-size:21px;margin-bottom:8px}
+.lista-sprzet p{margin:0;font-size:16px;color:#D3DCE8}
+.foty-sprzet{display:grid;gap:20px}
+.foty-sprzet img{width:100%;aspect-ratio:16/10;object-fit:cover}
+/* realizacje */
+.real-gora{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.strzalki{display:flex;gap:10px}
+.strzalki button{width:52px;height:52px;border:2px solid var(--granat);background:#fff;color:var(--granat);font:600 22px/1 "Saira",sans-serif;cursor:pointer}
+.strzalki button:hover{background:var(--granat);color:#fff}
+.karuzela{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3*24px)/4);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:40px;padding-bottom:16px;scrollbar-width:thin;cursor:grab;overscroll-behavior-x:contain}
+.karuzela.ciag{cursor:grabbing;scroll-snap-type:none}
+.karuzela a{scroll-snap-align:start;text-decoration:none;color:var(--tekst);display:block;-webkit-user-drag:none}
+.karuzela img{width:100%;aspect-ratio:1;object-fit:cover;pointer-events:none}
+.karuzela small{display:block;margin-top:14px;color:var(--tekst2);font-size:14px}
+.karuzela strong{display:block;font:650 18px/1.25 "Saira",sans-serif;color:var(--granat);margin-top:4px}
+.karuzela .yt{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;font-weight:700;color:var(--czerwien-c)}
+/* klienci */
+.loga{display:grid;grid-template-columns:repeat(8,1fr);gap:12px;margin-top:36px;align-items:center}
+.loga img{width:100%;background:#fff;filter:grayscale(1);opacity:.8;transition:filter .2s,opacity .2s}
+.loga img:hover{filter:none;opacity:1}
+/* kontakt */
+.kontakt{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(32px,5vw,72px)}
+.dane p{margin:0 0 18px}
+.dane a{font-weight:700;text-decoration:none}
+.dane .duzy{font:700 30px/1.1 "Saira",sans-serif;color:var(--granat)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-size:14px;font-weight:700;color:var(--granat);margin-bottom:6px}
+input,textarea{width:100%;font:16px/1.4 "Manrope",sans-serif;padding:14px;border:1px solid #AEB9C9;background:#fff;color:var(--tekst)}
+input:focus,textarea:focus{outline:2px solid var(--granat);outline-offset:0}
+.pelna{grid-column:1/-1}
+textarea{min-height:130px;resize:vertical}
+.info-form{font-size:14px;color:var(--tekst2)}
+/* stopka */
+.stopka{background:var(--granat-c);color:#C5D0DF;padding:56px 0 28px;font-size:15px}
+.stopka .w{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px}
+.stopka b{color:#fff;font-family:"Saira",sans-serif;font-size:17px}
+.stopka a{color:#fff}
+.stopka p{margin:0 0 6px}
+.dol{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.18);padding-top:22px;margin-top:8px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+@media (max-width:1100px){
+ .loga{grid-template-columns:repeat(4,1fr)}
+ .karuzela{grid-auto-columns:calc((100% - 2*24px)/3)}
+}
+@media (max-width:960px){
+ :root{--hdr:64px}
+ .logo img{width:180px}
+ .burger{display:block}
+ .menu{position:fixed;top:var(--hdr);left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 24px;border-bottom:1px solid var(--linia);transform:translateY(-120%);visibility:hidden;transition:transform .25s,visibility .25s}
+ .menu a{padding:16px 0;border-bottom:1px solid var(--linia);font-size:19px}
+ .menu .tel{margin-top:16px;justify-content:center;padding:16px}
+ .otwarte .menu{transform:none;visibility:visible}
+ .otwarte .burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+ .otwarte .burger span:nth-child(2){opacity:0}
+ .otwarte .burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+ .uslugi{grid-template-columns:1fr;gap:40px}
+ .split,.plat,.sprzet,.kontakt{grid-template-columns:1fr}
+ .stopka .w{grid-template-columns:1fr 1fr}
+ .stopka .w > div:first-child{grid-column:1/-1}
+}
+@media (max-width:760px){
+ .hero{align-items:flex-end;min-height:calc(100svh - var(--hdr))}
+ .hero picture img{object-position:50% 0}
+ .hero::before{background:linear-gradient(180deg,rgba(15,39,71,0) 20%,rgba(11,25,48,.55) 42%,rgba(11,25,48,.93) 68%,rgba(11,25,48,.97) 100%)}
+ .wizjer{inset:14px}
+ .wizjer i{width:30px;height:30px}
+ .wizjer b{top:9px;right:42px;font-size:14px}
+ .hero .w{padding:0 0 46px}
+ .hero h1{font-size:clamp(30px,8.4vw,40px)}
+ .hero p{font-size:16px;margin:14px 0 24px}
+ .cta .btn{flex:1 1 100%;min-height:52px}
+ .karuzela{grid-auto-columns:78%;gap:16px}
+ .strzalki{display:none}
+ .funkcje{grid-template-columns:1fr}
+ form{grid-template-columns:1fr}
+}
+@media (max-width:760px) and (max-height:700px){
+ .hero h1{font-size:29px}
+ .hero p{font-size:15px;margin:10px 0 24px}
+ .cta{gap:10px}
+ .cta .btn{min-height:48px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<style>
+.wylinka-badge{display:inline-flex;align-items:center;gap:.4em;color:inherit;text-decoration:none;font-size:.875em;line-height:1;opacity:.85}
+.wylinka-badge:hover,.wylinka-badge:focus-visible{opacity:1}
+.wylinka-badge:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:2px}
+.wylinka-badge svg{width:18px;height:18px;flex:none;overflow:visible}
+.wylinka-badge b{font-weight:600}
+.wylinka-badge .wy-old{opacity:.45;transform-origin:40px 30px;transition:transform .32s cubic-bezier(.3,.7,.4,1),opacity .32s ease-out}
+.wylinka-badge .wy-pod{opacity:0;transition:opacity .2s ease-out .08s}
+.wylinka-badge:hover .wy-old,.wylinka-badge:focus-visible .wy-old{transform:translate(9px,7px) rotate(9deg);opacity:0}
+.wylinka-badge:hover .wy-pod,.wylinka-badge:focus-visible .wy-pod{opacity:1}
+@media (prefers-reduced-motion:reduce){.wylinka-badge .wy-old,.wylinka-badge .wy-pod{transition:none}.wylinka-badge:hover .wy-old,.wylinka-badge:focus-visible .wy-old{transform:none;opacity:.45}.wylinka-badge:hover .wy-pod,.wylinka-badge:focus-visible .wy-pod{opacity:0}}
+</style>
+</head>
+<body>
+<header class="hdr" id="hdr">
+ <div class="w">
+  <a class="logo" href="#" aria-label="TransmisjeOnline - strona główna"><img src="img/logo.svg" alt="TransmisjeOnline" width="210" height="34"></a>
+  <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  <nav class="menu" id="menu">
+   <a href="#oferta">Oferta</a>
+   <a href="#platforma">Platforma HTML5</a>
+   <a href="#sprzet">Sprzęt</a>
+   <a href="#realizacje">Realizacje</a>
+   <a href="#kontakt">Kontakt</a>
+   <a class="tel" href="tel:+48512269495"><span class="tally"></span>512 269 495</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+<section class="hero">
+ <picture>
+  <source media="(max-width:760px) and (max-height:700px)" srcset="img/hero-n-640.webp 640w, img/hero-n-940.webp 940w" sizes="100vw">
+  <source media="(max-width:760px)" srcset="img/hero-m-640.webp 640w, img/hero-m-940.webp 940w" sizes="100vw">
+  <img src="img/hero-1920.webp" srcset="img/hero-1280.webp 1280w, img/hero-1920.webp 1920w" sizes="100vw" width="1920" height="1282" alt="Operator TransmisjeOnline przy kamerze podczas webinaru na tle greenboxu" fetchpriority="high">
+ </picture>
+ <div class="wizjer" aria-hidden="true"><i></i><i></i><i></i><i></i><b><span class="tally"></span>LIVE</b></div>
+ <div class="w">
+  <div class="hero-txt">
+   <h1>Transmisje na żywo w Internecie - konferencje, eventy i webinary</h1>
+   <p>Kompleksowa obsługa transmisji: zespół operatorów i montażystów z własnym, nowoczesnym sprzętem. Realizujemy transmisje na terenie całego kraju.</p>
+   <div class="cta">
+    <a class="btn btn-c" href="#kontakt"><span class="tally"></span>Wycena transmisji</a>
+    <a class="btn btn-o" href="tel:+48512269495">Zadzwoń: 512 269 495</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sek" id="oferta">
+ <div class="w">
+  <h2>Od kamery po transmisję w sieci</h2>
+  <p class="lead" style="margin-top:18px">Przyjeżdżamy z kamerami, światłem i dźwiękiem, realizujemy obraz i wysyłamy go do widzów. Po wydarzeniu montujemy nagranie, skróty i materiały promocyjne.</p>
+  <div class="uslugi">
+   <article class="usl">
+    <div class="kadr"><img src="img/webinar-640.webp" srcset="img/webinar-640.webp 640w, img/webinar-1000.webp 1000w" sizes="(max-width:960px) 100vw, 400px" width="640" height="388" loading="lazy" alt="Mobilne studio z greenboxem w biurze klienta"></div>
+    <h3><span class="tally"></span>Webinary</h3>
+    <p>Kamery, nagłośnienie i oświetlenie planu obsługiwane przez specjalistów. Wynajęcie studia nie jest konieczne - dostarczamy własne, mobilne.</p>
+   </article>
+   <article class="usl">
+    <div class="kadr"><img src="img/eventy-640.webp" srcset="img/eventy-640.webp 640w, img/eventy-1000.webp 1000w" sizes="(max-width:960px) 100vw, 400px" width="640" height="341" loading="lazy" alt="Stanowisko realizacji transmisji na sali konferencyjnej"></div>
+    <h3><span class="tally"></span>Eventy</h3>
+    <p>Transmisje z konferencji, kongresów, debat i prezentacji w całej Polsce. Doradzimy, jak najlepiej zrealizować przekaz z sali konferencyjnej, auli czy hali sportowej. Na życzenie także nagłośnienie.</p>
+   </article>
+   <article class="usl">
+    <div class="kadr"><img src="img/produkcja-640.webp" srcset="img/produkcja-640.webp 640w, img/produkcja-1000.webp 1000w" sizes="(max-width:960px) 100vw, 400px" width="640" height="365" loading="lazy" alt="Montaż nagrania z transmisji"></div>
+    <h3><span class="tally"></span>Produkcja video</h3>
+    <p>Reportaże, skróty video, materiały promocyjne i wywiady. W naszej pracowni powstają też grafiki i animacje do nagrań z transmitowanych wydarzeń.</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="sek szara">
+ <div class="w split">
+  <div class="kadr"><img src="img/greenbox-700.webp" srcset="img/greenbox-700.webp 700w, img/greenbox-1200.webp 1200w" sizes="(max-width:960px) 100vw, 620px" width="700" height="467" loading="lazy" alt="Operator TransmisjeOnline przy kamerze w mobilnym studiu"></div>
+  <div>
+   <h2>Zamieniamy biuro w profesjonalny plan nagraniowy</h2>
+   <ul class="kroki">
+    <li><span class="tally"></span><div><b>Przyjeżdżamy pod wskazany adres</b><br>Rozstawiamy przenośny greenbox, kamery, światła i nagłośnienie.</div></li>
+    <li><span class="tally"></span><div><b>Ok. godziny na przygotowanie</b><br>Tyle potrzebujemy, żeby plan był gotowy do transmisji.</div></li>
+    <li><span class="tally"></span><div><b>Demontaż w kilkanaście minut</b><br>Po wszystkim sprawnie się zwijamy, a biuro wraca do pracy.</div></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="sek" id="platforma">
+ <div class="w plat">
+  <div class="ekran"><img src="img/platforma-900.webp" srcset="img/platforma-900.webp 900w, img/platforma-1600.webp 1600w" sizes="(max-width:960px) 100vw, 680px" width="900" height="534" loading="lazy" alt="Autorska platforma HTML5 TransmisjeOnline na komputerze i telefonie"></div>
+  <div>
+   <h2>Autorska platforma HTML5</h2>
+   <p class="lead" style="margin-top:18px">Powstała z wieloletniego doświadczenia przy masowych wydarzeniach w Internecie. Własna infrastruktura daje nam pełną kontrolę nad przekazem. Platformę udostępniamy też do samodzielnych realizacji.</p>
+   <div class="funkcje">
+    <div><b>Bez instalacji</b><span>Działa w przeglądarce, także na telefonie i tablecie.</span></div>
+    <div><b>Pełny whitelabel</b><span>Wygląd Twojej marki, opcjonalnie we własnej domenie.</span></div>
+    <div><b>Czat moderowany</b><span>Osobny panel do moderacji wiadomości.</span></div>
+    <div><b>Nagrania i statystyki</b><span>Nagrania HD, raporty PDF i XLSX, ankiety i testy.</span></div>
+   </div>
+   <p class="cena">Pakiety od <strong>50 zł netto</strong> miesięcznie (Basic, 25 uczestników)</p>
+   <a class="btn btn-g" href="https://transmisjeonline.pl/platforma/" target="_blank" rel="noopener">Funkcje i cennik platformy</a>
+  </div>
+ </div>
+</section>
+
+<section class="sek ciemna" id="sprzet">
+ <div class="w">
+  <h2>Sprzęt, na którym pracujemy</h2>
+  <div class="sprzet">
+   <ul class="lista-sprzet">
+    <li><h3><span class="tally"></span>Realizacja</h3><p>Standard SDI HD: do 16 zewnętrznych sygnałów i 6 niezależnych AUX-ów. Miksery vMix PRO i HD, ATEM 2 ME i 1 ME, sześć stacji enkoderów z procesorami i7 i i9, interkom.</p></li>
+    <li><h3><span class="tally"></span>Obraz</h3><p>Kamery Panasonic HPX 171E, Sony EX3, Sony HDW 900R i kamery PTZ, obiektywy tele x17, x19 i x23, tory CCU przy zaawansowanych produkcjach.</p></li>
+    <li><h3><span class="tally"></span>Oświetlenie studyjne</h3><p>Kinoflo, softboxy i panele LED dobrane do sceny.</p></li>
+    <li><h3><span class="tally"></span>Dźwięk</h3><p>Mikrofony przewodowe i bezprzewodowe, miksery, obsługa dźwięku, nagłośnienie sali lub planu.</p></li>
+    <li><h3><span class="tally"></span>Multimedia</h3><p>Podglądy, ekrany diodowe i projektory.</p></li>
+   </ul>
+   <div class="foty-sprzet">
+    <div class="kadr"><img src="img/realizator-640.webp" srcset="img/realizator-640.webp 640w, img/realizator-1000.webp 1000w" sizes="(max-width:960px) 100vw, 580px" width="640" height="371" loading="lazy" alt="Realizator przy mikserze wizji podczas transmisji"></div>
+    <div class="kadr"><img src="img/dzwiek-640.webp" srcset="img/dzwiek-640.webp 640w, img/dzwiek-1000.webp 1000w" sizes="(max-width:960px) 100vw, 580px" width="640" height="626" loading="lazy" alt="Mikser audio w skrzyni transportowej" style="aspect-ratio:16/10"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sek" id="realizacje">
+ <div class="w">
+  <div class="real-gora">
+   <h2>Wybrane realizacje</h2>
+   <div class="strzalki"><button type="button" data-k="-1" aria-label="Poprzednie">&larr;</button><button type="button" data-k="1" aria-label="Następne">&rarr;</button></div>
+  </div>
+  <div class="karuzela" id="karuzela">
+   <a href="https://www.youtube.com/watch?v=LWgYbZMYduo" target="_blank" rel="noopener"><img src="img/r-ossa.webp" width="458" height="458" loading="lazy" alt="XIX Kongres Gmin Wiejskich"><small>Ossa, 19 września 2019</small><strong>XIX Kongres Gmin Wiejskich</strong><span class="yt"><span class="tally"></span>Zobacz nagranie</span></a>
+   <a href="https://www.youtube.com/watch?v=fIgrCFavuP8" target="_blank" rel="noopener"><img src="img/r-ekstraklasa.webp" width="600" height="600" loading="lazy" alt="Raport Ekstraklasa Piłkarskiego Biznesu"><small>Warszawa, 12 maja 2017</small><strong>Raport Ekstraklasa Piłkarskiego Biznesu dla EY</strong><span class="yt"><span class="tally"></span>Zobacz nagranie</span></a>
+   <a href="https://www.youtube.com/watch?v=3wqEwxbIm5M" target="_blank" rel="noopener"><img src="img/r-hr.webp" width="600" height="600" loading="lazy" alt="Konferencja Rozwiązania HR 2017"><small>Warszawa, 5 października 2017</small><strong>Konferencja Rozwiązania HR 2017 dla Wolters Kluwer</strong><span class="yt"><span class="tally"></span>Zobacz nagranie</span></a>
+   <a href="https://www.youtube.com/watch?v=eOTdTLYaZlY" target="_blank" rel="noopener"><img src="img/r-blogforum.webp" width="600" height="600" loading="lazy" alt="Blog Forum Gdańsk 2017"><small>Gdańsk, 23-24 września 2017</small><strong>Blog Forum Gdańsk 2017 dla Projekt PR</strong><span class="yt"><span class="tally"></span>Zobacz nagranie</span></a>
+   <a href="https://www.youtube.com/watch?v=R-iz6-XaOiM" target="_blank" rel="noopener"><img src="img/r-nowaera.webp" width="600" height="600" loading="lazy" alt="Out of the box - konferencja dla nauczycieli"><small>Warszawa, 14 kwietnia 2018</small><strong>Out of the box - konferencja dla nauczycieli dla Nowej Ery</strong><span class="yt"><span class="tally"></span>Zobacz nagranie</span></a>
+   <a href="https://www.youtube.com/watch?v=7AHjKOKJFfc" target="_blank" rel="noopener"><img src="img/r-cnk.webp" width="458" height="458" loading="lazy" alt="Webinar Dialog Obywatelski, Dzień Europy"><small>Centrum Nauki Kopernik, 9 maja 2019</small><strong>Webinar - Dialog Obywatelski, Dzień Europy</strong><span class="yt"><span class="tally"></span>Zobacz nagranie</span></a>
+   <a href="https://www.youtube.com/watch?v=0aWllxLKGx0" target="_blank" rel="noopener"><img src="img/r-spinacze.webp" width="600" height="600" loading="lazy" alt="Gala Złote Spinacze 2017"><small>Warszawa, 1 grudnia 2017</small><strong>Gala Złote Spinacze 2017 dla ZFPR</strong><span class="yt"><span class="tally"></span>Zobacz nagranie</span></a>
+   <a href="https://www.youtube.com/watch?v=hzZn03Qskd0" target="_blank" rel="noopener"><img src="img/r-pwn.webp" width="458" height="458" loading="lazy" alt="Webinarium PWN Sanford Harmony"><small>PWN, 28 listopada 2019</small><strong>Webinarium PWN o programie Sanford Harmony</strong><span class="yt"><span class="tally"></span>Zobacz nagranie</span></a>
+  </div>
+ </div>
+</section>
+
+<section class="sek szara">
+ <div class="w">
+  <h2>Zaufali nam</h2>
+  <p class="lead" style="margin-top:18px">Od ponad 15 lat realizujemy transmisje i webinary oraz udostępniamy platformę największym firmom w Polsce.</p>
+  <div class="loga">
+   <img src="img/klient-1.webp" width="300" height="200" loading="lazy" alt="ICAN Institute">
+   <img src="img/klient-2.webp" width="300" height="200" loading="lazy" alt="KPMG">
+   <img src="img/klient-3.webp" width="300" height="200" loading="lazy" alt="McDonald's">
+   <img src="img/klient-4.webp" width="300" height="200" loading="lazy" alt="Nationale-Nederlanden">
+   <img src="img/klient-6.webp" width="300" height="200" loading="lazy" alt="PWN">
+   <img src="img/klient-7.webp" width="300" height="200" loading="lazy" alt="Schneider Electric">
+   <img src="img/klient-8.webp" width="300" height="200" loading="lazy" alt="UNIQA">
+   <img src="img/klient-9.webp" width="300" height="200" loading="lazy" alt="Grupa Żywiec">
+  </div>
+ </div>
+</section>
+
+<section class="sek" id="kontakt">
+ <div class="w kontakt">
+  <div class="dane">
+   <h2>Wycena transmisji</h2>
+   <p class="lead" style="margin:18px 0 30px">Napisz, co i gdzie transmitujemy. Odpowiadamy w ciągu 24 godzin.</p>
+   <p><a class="duzy" href="tel:+48512269495">512 269 495</a></p>
+   <p>Dział sprzedaży: <a href="mailto:sprzedaz@transmisjeonline.pl">sprzedaz@transmisjeonline.pl</a><br>Dział pomocy: <a href="mailto:pomoc@transmisjeonline.pl">pomoc@transmisjeonline.pl</a><br>Ogólny: <a href="mailto:info@transmisjeonline.pl">info@transmisjeonline.pl</a></p>
+   <p>TransmisjeOnline sp. z o.o.<br>ul. Chełmska 21, 00-724 Warszawa</p>
+  </div>
+  <form id="formularz" novalidate>
+   <div><label for="f-imie">Imię i nazwisko *</label><input id="f-imie" name="imie" autocomplete="name" required></div>
+   <div><label for="f-firma">Firma</label><input id="f-firma" name="firma" autocomplete="organization"></div>
+   <div><label for="f-mail">E-mail *</label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
+   <div><label for="f-tel">Telefon</label><input id="f-tel" name="telefon" type="tel" autocomplete="tel"></div>
+   <div class="pelna"><label for="f-wyd">Data i miejsce wydarzenia</label><input id="f-wyd" name="wydarzenie"></div>
+   <div class="pelna"><label for="f-opis">Opis transmisji *</label><textarea id="f-opis" name="opis" required></textarea></div>
+   <div class="pelna"><button class="btn btn-c" type="submit"><span class="tally"></span>Wyślij zapytanie</button></div>
+   <p class="pelna info-form" id="f-info">Pola oznaczone * są wymagane.</p>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer class="stopka">
+ <div class="w">
+  <div>
+   <p><b>TransmisjeOnline sp. z o.o.</b></p>
+   <p>ul. Chełmska 21, 00-724 Warszawa</p>
+   <p>NIP 701-011-70-55, REGON 141330449, KRS 0000302067</p>
+  </div>
+  <div>
+   <p><b>Kontakt</b></p>
+   <p><a href="tel:+48512269495">512 269 495</a></p>
+   <p><a href="mailto:info@transmisjeonline.pl">info@transmisjeonline.pl</a></p>
+  </div>
+  <div>
+   <p><b>Na skróty</b></p>
+   <p><a href="#oferta">Oferta</a></p>
+   <p><a href="#platforma">Platforma HTML5</a></p>
+   <p><a href="https://www.facebook.com/transmisjeonline/" target="_blank" rel="noopener">Facebook</a></p>
+  </div>
+  <div class="dol">
+   <span>&copy; 2008-2026 TransmisjeOnline</span>
+   <a class="wylinka-badge" href="https://wylinka.pl/?utm_source=transmisjeonline.pl&amp;utm_medium=stopka&amp;utm_campaign=wykonanie" rel="noopener" title="Strona wykonana przez Wylinka"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false" fill="currentColor"><path d="M9.8 22.8l-1.2-7.9 2.2-3.7 15.5 4.6-.5 1.5-7.2 5.5 4.7 15.6 5-15.6 7 0 4.1 12.7-4.2-.9-2.6 1.8-.8-2.2-5.3 15.6-4.3 0 .4 .2-2.1 2.8-1.3-1.1 1.1-1.4-3.1 .2-.1-1.7 2.2-.1-5.7-16.5-4.8 .6-.8 3.1 0 .5-.3 .5 .8 2.2-1.6 .5-.4-1.3-.8 1.6-1.5-.8 .8-1.6-1.4 .6-.6-1.6 2.3-.8 .2-.4 1.3-4.8 5.9-.8-2.4-6.9zM15.2 13.7l-.1-.4-.4 .8-.1 .8 .1 1 .1 .4 .3 .7 .3-.9 .1-.7 0-.8z"/><path class="wy-pod" d="M37.1 49.8l-4.5-13.3 2.6-1.8 4.2 .9 .9 2.8 3-9.7 0-.5 .1-.8 3.2-8.4 .5-1 .6-1 .9-1.1 1.3-1 1.1-.7 1.4-.5 1.4-.3 .7 0 .9 0 1.2 .3 1.4 .6 .8 .5 .7 .7 .6 .7 .5 .9 .3 .9 .1 .9 0 .8-.2 .9-.5 .9-.5 .6-.7 .5-.7 .3-.1-.1 0-.1 .5-.5 .3-.7 .2-.5 0-.6-.1-.6-.3-.7-.4-.5-.4-.4-.5-.3-.6-.3-.7 0-.7 .1-.6 .1-.5 .4-.5 .5-.3 .5-.2 .7-.1 1.5-1.4 5.1-.8 3.3-.3 .7-.5 .7-6 17.5 1.9 .1-.1 1.7-3.1-.2 1.1 1.4-1.3 1.1-2.1-2.8 .4-.2z"/><path class="wy-old" d="M40.8 50l.4-.2-4.1 0-4.2-12.5 2.5-1.7 4.3 .9 .6 1.9 .6-1.6 0-.3 2.4-7.8 0-.5 .1-.8 3.2-8.4 .4-.8 .6-.9 .9-1.2 .9-.9 1.3-.8 1.4-.6 1.2-.3 1.4-.1 1.3 .1 .6 .2 .8 .3 1.1 .6 .9 .7 .7 .9 .5 .9 .3 .9 .1 1.1-.1 .9-.3 .9-.4 .7-.6 .7-.6 .4-.6 .2-.1-.1 0-.1 .5-.5 .3-.7 .2-.5 0-.5-.1-.6-.2-.6-.3-.5-.4-.5-.5-.3-.6-.3-.7-.1-.6 0-.6 .1-.6 .3-.6 .5-.3 .4-.2 .5-.1 .5-.1 1.5-1.4 5.1-.8 3.3-.3 .7-.5 .7-6 17.5 1.9 .1-.1 1.7-3.1-.2 1.1 1.4-1.3 1.1zM49.6 17.1l.6 1.7-1.5 1.9 .4 .4 1.8-2.1-.7-2.1zM48.1 28.3l.5 1.8-1.7 1.8 .4 .4 1.9-2-.6-2.2zM37.9 41.7l1.7-1.5-.4-.4-1.7 1.4zM42.6 38.7l-1.5 2.8 1.1 2-1.3 2.6 .5 .2 1.5-2.8-1.1-2 1.4-2.5z"/></svg><span>wykonanie: <b>Wylinka</b></span></a>
+  </div>
+ </div>
+</footer>
+<script src="app.js" defer></script>
+</body>
+</html>
